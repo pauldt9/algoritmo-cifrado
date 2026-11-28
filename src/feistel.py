@@ -19,8 +19,8 @@ def descifrar_bloque(L, R, subclaves):
     nuevo_R = R
 
     for k in reversed(subclaves):
-        temp = nuevo_L
-        nuevo_L = nuevo_R ^ F(temp, k)
-        nuevo_R = temp
+        temp = nuevo_L # Se almacena el valor anterior de L.
+        nuevo_L = nuevo_R ^ F(temp, k) # Hace la comparación XOR entre R y el resultado de F(temp, k).
+        nuevo_R = temp # Se asigna el valor anterior de L a R.
 
     return nuevo_L, nuevo_R
