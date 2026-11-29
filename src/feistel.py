@@ -1,7 +1,15 @@
 MASK32 = 0xFFFFFFFF  # Mantener los números en 32 bits
+SBOX = [pow(45, i, 257) % 256 for i in range(256)]
+
+def rotl32(x, n):
+    return ((x << n) | (x >> (32 - n))) & MASK32  # Rotación a la izquierda de 32 bits
 
 def F(r, subclave):
-    return (r + subclave) & MASK32 # Suma r y subclave, y evita que se exceda de 32 bits.
+    x = (r + subclave) & MASK32  # Suma módulo 2^32
+    b = x.to_bytes(4, "big")  # Convierte a bytes
+    s = bytes(SBOX[byte] for byte in b)  # Sustitución usando SBOX
+    y = int.from_bytes(s, "big")  # Convierte de nuevo a entero
+    return rotl32(y, 5) # Rotación a la izquierda de 5 bits. Se puede cambiar el número de bits.
 
 def cifrar_bloque(L, R, subclaves):
     nuevo_L = L
