@@ -3,15 +3,7 @@ from getpass import getpass
 from pathlib import Path
 from src.cifrador import cifrar, descifrar
 from src.escrow import crear_escrow
-
-RAIZ = Path(__file__).resolve().parent.parent
-SANDBOX = RAIZ / "sandbox"
-
-def _validar_ruta(nombre):
-    ruta = (SANDBOX / nombre).resolve()
-    if not ruta.is_relative_to(SANDBOX.resolve()):
-        raise ValueError(f"Ruta no valida")
-    return ruta
+from src.sandbox import SANDBOX, RAIZ, validar_ruta
 
 def cmd_init(args):
     os.makedirs(SANDBOX, exist_ok=True)
@@ -28,7 +20,7 @@ def cmd_init(args):
     print(recuperacion)
 
 def cmd_encrypt(args):
-    ruta = _validar_ruta(args.archivo)                       
+    ruta = validar_ruta(args.archivo)                       
     with open(ruta, "rb") as f:
         datos = f.read()
 
@@ -45,7 +37,7 @@ def cmd_encrypt(args):
     print(f"Archivo cifrado: {salida.name}")
 
 def cmd_decrypt(args):
-    ruta = _validar_ruta(args.archivo)
+    ruta = validar_ruta(args.archivo)
     with open(ruta, "rb") as f:
         datos = f.read()
     
