@@ -2,7 +2,7 @@ import argparse, os, sys, subprocess
 from getpass import getpass
 from pathlib import Path
 from src.cifrador import cifrar, descifrar
-from src.escrow import crear_escrow
+from src.escrow import crear_escrow, recuperar
 from src.sandbox import SANDBOX, RAIZ, validar_ruta
 
 def cmd_init(args):
@@ -49,6 +49,11 @@ def cmd_decrypt(args):
         f.write(descifrado)
     print(f"Archivo descifrado: {salida.name}")
 
+def cmd_recover(args):
+    c = getpass("Contraseña de recuperación: ")
+    principal = recuperar(RAIZ / "escrow" / "recovery.enc", c)
+    print(f"Contraseña principal: {principal}")
+
 def cmd_test(args):
     subprocess.run([sys.executable, "-m", "unittest"], cwd=RAIZ)
 
@@ -57,6 +62,7 @@ def main():
     sub = parser.add_subparsers(dest="comando", required=True)
 
     sub.add_parser("init").set_defaults(func=cmd_init)
+    sub.add_parser("recover").set_defaults(func=cmd_recover)
     p = sub.add_parser("encrypt")
     p.add_argument("archivo")
     p.set_defaults(func=cmd_encrypt)
