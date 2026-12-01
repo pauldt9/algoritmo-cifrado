@@ -1,0 +1,12 @@
+[2026-12-01 15:16:36] === INICIO DE EVALUACIÓN DE MÉTRICAS CRIPTOGRÁFICAS ===
+[2026-12-01 15:16:36] Avalancha (1 bit texto plano, 500 pruebas): Promedio=50.06%, Min=23.44%, Max=67.19%
+[2026-12-01 15:16:57] Avalancha (1 bit en subclave, 500 pruebas): Promedio=43.76%, Min=1.56%, Max=68.75%
+[2026-12-01 15:16:58] Entropía Shannon texto plano (17040 bytes): 4.4799 bits/byte
+[2026-12-01 15:16:58] Entropía Shannon texto cifrado (17048 bytes): 7.9897 bits/byte (Ideal: 8.0000)
+[2026-12-01 15:17:18] Performance   1 KB -> Cifrado:   50.46 ms | Descifrado:   50.55 ms
+[2026-12-01 15:17:18] Performance  10 KB -> Cifrado:   76.12 ms | Descifrado:   77.71 ms
+[2026-12-01 15:17:18] Performance  50 KB -> Cifrado:  184.33 ms | Descifrado:  291.53 ms
+[2026-12-01 15:17:18] Performance 100 KB -> Cifrado:  328.93 ms | Descifrado:  334.01 ms
+[2026-12-01 15:17:18] Performance 500 KB -> Cifrado: 1369.42 ms | Descifrado: 1396.21 ms
+[2026-12-01 15:17:19] Gráficos guardados en: C:\Users\paulc\OneDrive\Documentos\IDS\7mo semestre\Criptografia aplicada\proyecto final\docs\graficos
+[2026-12-01 15:17:19] === FIN DE EVALUACIÓN DE MÉTRICAS ===
